@@ -45,6 +45,7 @@ public class TaskController {
         service.patch(id,request);
     }
 
+    public void main(){}
     @DeleteMapping("{id}")
     public void delete(@PathVariable Integer id) {
         service.delete(id);
