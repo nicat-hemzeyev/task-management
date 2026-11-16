@@ -45,12 +45,15 @@ public class TaskController {
         service.patch(id,request);
     }
 
-    public void main(){}
     @DeleteMapping("{id}")
     public void delete(@PathVariable Integer id) {
         service.delete(id);
     }
 
+    @DeleteMapping("/soft/{id}")
+    public void softDelete(@PathVariable Integer id) {
+        service.softDelete(id);
+    }
     @DeleteMapping("deleteAll")
     public void deleteAll() {
         service.deleteAll();

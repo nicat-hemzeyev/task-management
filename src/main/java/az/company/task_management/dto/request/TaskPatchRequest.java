@@ -11,7 +11,6 @@ public record TaskPatchRequest(
         String description,
         TaskStatus taskStatus ,
         TaskPriority taskPriority,
-        String taskWeight,
-        Boolean status
+        String taskWeight
 ) {
 }
