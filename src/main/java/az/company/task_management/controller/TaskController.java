@@ -12,7 +12,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("v1/task")
+@RequestMapping("/v1/task")
 public class TaskController {
     private final TaskService service;
 
@@ -20,32 +20,32 @@ public class TaskController {
         this.service = service;
     }
 
-    @PostMapping("create")
+    @PostMapping
     public void create(@Valid @RequestBody TaskCreateRequest request) {
         service.create(request);
     }
 
-    @GetMapping("getAll")
+    @GetMapping
     public List<TaskResponse> getAll() {
         return service.getAll();
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public TaskResponse getById(@PathVariable Integer id) {
         return service.getById(id);
     }
 
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public void update(@PathVariable Integer id, @Valid @RequestBody TaskUpdateRequest request) {
         service.update(id, request);
     }
 
-    @PatchMapping("{id}")
+    @PatchMapping("/{id}")
     public void patch(@PathVariable Integer id , @RequestBody TaskPatchRequest request){
         service.patch(id,request);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public void delete(@PathVariable Integer id) {
         service.delete(id);
     }
@@ -54,6 +54,7 @@ public class TaskController {
     public void softDelete(@PathVariable Integer id) {
         service.softDelete(id);
     }
+
     @DeleteMapping("deleteAll")
     public void deleteAll() {
         service.deleteAll();
