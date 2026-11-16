@@ -25,7 +25,6 @@ public class TaskMapper {
                 entity.getTaskStatus(),
                 entity.getTaskPriority(),
                 entity.getTaskWeight(),
-                entity.getStatus(),
                 entity.getCreatedAt());
     }
 }

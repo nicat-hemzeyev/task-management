@@ -12,7 +12,6 @@ public record TaskResponse(
         TaskStatus taskStatus,
         TaskPriority taskPriority,
         String taskWeight,
-        Boolean status,
         LocalDateTime createdAt
 ) {
 }

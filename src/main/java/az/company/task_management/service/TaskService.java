@@ -67,11 +67,7 @@ public class TaskService {
         repository.save(entity);
     }
 
-    public void delete(Integer id) {  //hard delete
-        repository.deleteById(id);
-    }
-
-    public void softDelete(Integer id) {
+    public void deleteById(Integer id) {
         TaskEntity entity = findEntityById(id);
         entity.setStatus(false);
         repository.save(entity);
