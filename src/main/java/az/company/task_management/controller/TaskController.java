@@ -22,7 +22,7 @@ public class TaskController {
 
     @PostMapping
     public void create(@Valid @RequestBody TaskCreateRequest request) {
-        service.create(request);
+        service.saveTask(request);
     }
 
     @GetMapping
@@ -55,4 +55,8 @@ public class TaskController {
         service.deleteAll();
     }
 
+//    @DeleteMapping("/tt/{taskWeight}")
+//    public void deleteWeight(@PathVariable String  taskWeight) {
+//        service.deleteTT(taskWeight);
+//    }
 }

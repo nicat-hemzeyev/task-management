@@ -19,7 +19,7 @@ public class TaskEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Integer id;
 
-    @Column(name = "title", length = 30)
+    @Column(name = "title", length = 30,unique = true,nullable = false)
     String title;
 
     @Column(name = "description", columnDefinition = "TEXT")
