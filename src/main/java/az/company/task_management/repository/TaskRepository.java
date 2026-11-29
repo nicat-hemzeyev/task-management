@@ -1,25 +1,31 @@
 package az.company.task_management.repository;
 
 import az.company.task_management.entity.TaskEntity;
-import java.util.Optional;
-
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Modifying;
-import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.data.jpa.repository.*;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import java.util.Optional;
 
 @Repository
-public interface TaskRepository extends JpaRepository<TaskEntity, Integer> {
+public interface TaskRepository extends JpaRepository<TaskEntity, Integer>,
+        JpaSpecificationExecutor<TaskEntity> {
 
-   List<TaskEntity> findAllByStatusTrue();
+    boolean existsByTitleIgnoreCase(String title);
 
-   Optional<TaskEntity> findByIdAndStatusTrue(Integer id);
+    boolean existsByTitleIgnoreCaseAndIdNot(String title, Integer id);
 
+    @EntityGraph(attributePaths = {"createdBy", "assignee"})
+    Optional<TaskEntity> findByIdAndStatusTrue(Integer id);
 
-   @Modifying
-   @Query (value = "truncate table task_entity restart identity", nativeQuery = true)
-     void deleteAll();
+    @EntityGraph(attributePaths = {"createdBy", "assignee"})
+    Page<TaskEntity> findAll(Specification<TaskEntity> specification, Pageable pageable);
+
+    @Modifying
+    @Query(value = "truncate table tasks restart identity", nativeQuery = true)
+    void deleteAll();
+
 }
 

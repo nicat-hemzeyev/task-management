@@ -11,7 +11,9 @@ public record TaskResponse(
         String description,
         TaskStatus taskStatus,
         TaskPriority taskPriority,
-        String taskWeight,
-        LocalDateTime createdAt
+        Short taskWeight,
+        LocalDateTime createdAt,
+        UserResponse createdBy,
+        UserResponse assignee
 ) {
 }
