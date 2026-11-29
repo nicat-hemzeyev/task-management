@@ -1,4 +1,4 @@
-package az.company.task_management.exception;
+package az.company.task_management.dto.response;
 
 import java.time.LocalDateTime;
 
