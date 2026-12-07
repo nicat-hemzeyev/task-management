@@ -28,7 +28,5 @@ public class TaskSpecification {
             if (priority == null) return null;
             return criteriaBuilder.equal(root.get("taskPriority"), priority);
         };
-
-
     }
 }
