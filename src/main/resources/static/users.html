@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users - Task Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../common.js" defer></script>
+  <script src="users.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <h1>Task Management</h1>
+        <nav class="nav" aria-label="Main">
+          <a href="../index.html">Tasks</a>
+          <a href="users.html" aria-current="page">Users</a>
+        </nav>
+      </div>
+      <button type="button" id="new-user-btn" class="btn btn-primary">New user</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card main-first" aria-busy="false" id="list-card">
+      <table id="user-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Username</th>
+            <th scope="col">Email</th>
+            <th scope="col">Name</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="user-body"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden></p>
+    </section>
+
+    <nav class="pager" aria-label="Pagination">
+      <p id="page-info" class="page-info"></p>
+      <div class="pager-controls">
+        <div class="filter filter-inline">
+          <label for="page-size">Per page</label>
+          <select id="page-size">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+        <button type="button" id="prev-btn" class="btn">Previous</button>
+        <button type="button" id="next-btn" class="btn">Next</button>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Create / Edit user -->
+  <dialog id="user-dialog" aria-labelledby="user-dialog-title">
+    <form id="user-form" novalidate>
+      <h2 id="user-dialog-title">New user</h2>
+
+      <div class="banner" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="u-username">Username</label>
+        <input id="u-username" name="username" type="text" autocomplete="off" aria-describedby="err-username">
+        <p class="field-error" id="err-username" data-error-for="username"></p>
+      </div>
+
+      <div class="field">
+        <label for="u-email">Email</label>
+        <input id="u-email" name="email" type="email" autocomplete="off" aria-describedby="err-email">
+        <p class="field-error" id="err-email" data-error-for="email"></p>
+      </div>
+
+      <div class="field" id="create-only">
+        <label for="u-password">Password (at least 8 characters)</label>
+        <input id="u-password" name="password" type="password" autocomplete="new-password" aria-describedby="err-password">
+        <p class="field-error" id="err-password" data-error-for="password"></p>
+      </div>
+
+      <div class="row" id="edit-only">
+        <div class="field">
+          <label for="u-first-name">First name</label>
+          <input id="u-first-name" name="firstName" type="text" autocomplete="off" aria-describedby="err-first-name">
+          <p class="field-error" id="err-first-name" data-error-for="firstName"></p>
+        </div>
+        <div class="field">
+          <label for="u-last-name">Last name</label>
+          <input id="u-last-name" name="lastName" type="text" autocomplete="off" aria-describedby="err-last-name">
+          <p class="field-error" id="err-last-name" data-error-for="lastName"></p>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="user-cancel-btn" class="btn">Cancel</button>
+        <button type="submit" id="user-submit-btn" class="btn btn-primary">Create user</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Change password -->
+  <dialog id="password-dialog" aria-labelledby="password-dialog-title">
+    <form id="password-form" novalidate>
+      <h2 id="password-dialog-title">Change password</h2>
+
+      <div class="banner" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="p-old">Current password</label>
+        <input id="p-old" name="oldPassword" type="password" autocomplete="current-password" aria-describedby="err-old">
+        <p class="field-error" id="err-old" data-error-for="oldPassword"></p>
+      </div>
+
+      <div class="field">
+        <label for="p-new">New password</label>
+        <input id="p-new" name="newPassword" type="password" autocomplete="new-password" aria-describedby="err-new">
+        <p class="field-error" id="err-new" data-error-for="newPassword"></p>
+      </div>
+
+      <div class="field">
+        <label for="p-confirm">Confirm new password</label>
+        <input id="p-confirm" name="confirmPassword" type="password" autocomplete="new-password" aria-describedby="err-confirm">
+        <p class="field-error" id="err-confirm" data-error-for="confirmPassword"></p>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="password-cancel-btn" class="btn">Cancel</button>
+        <button type="submit" id="password-submit-btn" class="btn btn-primary">Change password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts"></div>
+</body>
+</html>

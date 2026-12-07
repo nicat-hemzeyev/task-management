@@ -1,10 +1,21 @@
 package az.company.task_management.exception;
 
+import az.company.task_management.exception.role.RoleAlreadyExistsException;
+import az.company.task_management.exception.role.RoleNotFoundException;
+import az.company.task_management.exception.task.InvalidTaskModificationException;
+import az.company.task_management.exception.task.TaskAlreadyDeletedException;
+import az.company.task_management.exception.task.TaskAlreadyExistsException;
+import az.company.task_management.exception.task.TaskNotFoundException;
+import az.company.task_management.exception.user.*;
+import az.company.task_management.exception.user_role.UserRoleAlreadyExistsException;
+import az.company.task_management.exception.user_role.UserRoleNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -18,18 +29,6 @@ import java.util.Map;
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
-    //
-// record ile yazmaq ucun
-//    @ExceptionHandler(TaskNotFoundException.class)
-//    public ResponseEntity<ErrorResponse> handleNotFound(TaskNotFoundException ex, HttpServletRequest request) {
-//        ErrorResponse error = new ErrorResponse(
-//                request.getRequestURI(),
-//                ex.getMessage(),
-//                HttpStatus.NOT_FOUND.value(),
-//                LocalDateTime.now()
-//        );
-//        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-//    }
     @ExceptionHandler(TaskNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Map<String, Object> handleTaskNotFoundException(
@@ -65,7 +64,7 @@ public class GlobalExceptionHandler {
         response.put("path", request.getRequestURI());
         response.put("message", ex.getMessage());
         response.put("status", 422);
-        response.put("timestapm", LocalDateTime.now());
+        response.put("timestamp", LocalDateTime.now());
         return response;
     }
 
@@ -225,5 +224,88 @@ public class GlobalExceptionHandler {
         response.put("status", 400);
         response.put("timestamp", LocalDateTime.now());
         return response;
+
     }
+
+    @ExceptionHandler(AuthenticationException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public Map<String, Object> handleAuthentication(AuthenticationException ex,
+                                                    HttpServletRequest request) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", "Invalid credentials");
+        response.put("status", 401);
+        response.put("timestamp", LocalDateTime.now());
+        return response;
+    }
+
+
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public Map<String, Object> handleAccessDeniedException(
+            AuthorizationDeniedException ex,
+            HttpServletRequest request
+    ) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", "Access denied exception");
+        response.put("status", 403);
+        response.put("timestamp", LocalDateTime.now());
+
+        return response;
+    }
+
+    @ExceptionHandler(RoleNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, Object> handleRoleNotFoundException(
+            RoleNotFoundException ex,
+            HttpServletRequest request
+    ) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 404);
+        response.put("timestamp", LocalDateTime.now());
+        return response;
+    }
+
+    @ExceptionHandler(UserRoleNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, Object> handleUserRoleNotFoundException(
+            UserRoleNotFoundException ex,
+            HttpServletRequest request
+    ) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 404);
+        response.put("timestamp", LocalDateTime.now());
+        return response;
+    }
+
+    @ExceptionHandler(RoleAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> handleRoleAlreadyExists(RoleAlreadyExistsException ex,
+                                                       HttpServletRequest request) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 409);
+        response.put("timestamp", LocalDateTime.now());
+        return response;
+    }
+
+    @ExceptionHandler(UserRoleAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> handleUserRoleAlreadyExists(UserRoleAlreadyExistsException ex,
+                                                           HttpServletRequest request) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 409);
+        response.put("timestamp", LocalDateTime.now());
+        return response;
+    }
+
+
 }

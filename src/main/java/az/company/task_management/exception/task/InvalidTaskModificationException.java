@@ -1,4 +1,4 @@
-package az.company.task_management.exception;
+package az.company.task_management.exception.task;
 
 public class InvalidTaskModificationException extends RuntimeException {
     public InvalidTaskModificationException(String message) {

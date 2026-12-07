@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js" defer></script>
+  <script src="../app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <h1>Task Management</h1>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" aria-current="page">Tasks</a>
+          <a href="users.html">Users</a>
+        </nav>
+      </div>
+      <button type="button" id="new-task-btn" class="btn btn-primary">New task</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toolbar" aria-label="Filters">
+      <div class="filter">
+        <label for="filter-status">Status</label>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="TODO">To do</option>
+          <option value="IN_PROGRESS">In progress</option>
+          <option value="DONE">Done</option>
+        </select>
+      </div>
+      <div class="filter">
+        <label for="filter-priority">Priority</label>
+        <select id="filter-priority">
+          <option value="">All priorities</option>
+          <option value="LOW">Low</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="HIGH">High</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card" aria-busy="false" id="list-card">
+      <table id="task-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Status</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Weight</th>
+            <th scope="col">Assignee</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="task-body"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden></p>
+    </section>
+
+    <nav class="pager" aria-label="Pagination">
+      <p id="page-info" class="page-info"></p>
+      <div class="pager-controls">
+        <div class="filter filter-inline">
+          <label for="page-size">Per page</label>
+          <select id="page-size">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+        <button type="button" id="prev-btn" class="btn">Previous</button>
+        <button type="button" id="next-btn" class="btn">Next</button>
+      </div>
+    </nav>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" novalidate>
+      <h2 id="dialog-title">New task</h2>
+
+      <div id="form-error" class="banner" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="f-title">Title</label>
+        <input id="f-title" name="title" type="text" autocomplete="off" aria-describedby="err-title">
+        <p class="field-error" id="err-title" data-error-for="title"></p>
+      </div>
+
+      <div class="field">
+        <label for="f-description">Description</label>
+        <textarea id="f-description" name="description" rows="4" aria-describedby="err-description"></textarea>
+        <p class="field-error" id="err-description" data-error-for="description"></p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-priority">Priority</label>
+          <select id="f-priority" name="taskPriority" aria-describedby="err-priority">
+            <option value="LOW">Low</option>
+            <option value="MEDIUM" selected>Medium</option>
+            <option value="HIGH">High</option>
+          </select>
+          <p class="field-error" id="err-priority" data-error-for="taskPriority"></p>
+        </div>
+        <div class="field">
+          <label for="f-weight">Weight (1 to 10)</label>
+          <input id="f-weight" name="taskWeight" type="number" inputmode="numeric" step="1" aria-describedby="err-weight">
+          <p class="field-error" id="err-weight" data-error-for="taskWeight"></p>
+        </div>
+      </div>
+
+      <div class="row" id="create-only">
+        <div class="field">
+          <label for="f-created-by">Created by</label>
+          <select id="f-created-by" name="createdBy" aria-describedby="err-created-by"></select>
+          <p class="field-error" id="err-created-by" data-error-for="createdBy"></p>
+        </div>
+        <div class="field">
+          <label for="f-assignee">Assignee</label>
+          <select id="f-assignee" name="assigneeId" aria-describedby="err-assignee"></select>
+          <p class="field-error" id="err-assignee" data-error-for="assigneeId"></p>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-btn" class="btn">Cancel</button>
+        <button type="submit" id="submit-btn" class="btn btn-primary">Create task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts"></div>
+</body>
+</html>

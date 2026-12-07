@@ -8,10 +8,11 @@ import az.company.task_management.dto.response.UserResponse;
 import az.company.task_management.dto.response.UserSummaryResponse;
 import az.company.task_management.service.UserService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/v1/users")
 public class UserController {
     private final UserService service;
 
@@ -19,12 +20,13 @@ public class UserController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
     public void saveUser(@RequestBody @Valid UserCreateRequest request) {
         service.saveUser(request);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{id}")///task: ele edekki user id si ile user cekende onun rollarida gosterilsin
     public UserResponse getById(@PathVariable Integer id) {
         return service.getById(id);
     }

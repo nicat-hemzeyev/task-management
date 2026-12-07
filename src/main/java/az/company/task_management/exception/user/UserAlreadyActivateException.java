@@ -1,4 +1,4 @@
-package az.company.task_management.exception;
+package az.company.task_management.exception.user;
 
 
 public class UserAlreadyActivateException extends RuntimeException {

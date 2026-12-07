@@ -11,7 +11,7 @@ import az.company.task_management.entity.TaskEntity;
 import az.company.task_management.entity.UserEntity;
 import az.company.task_management.entity.enums.TaskPriority;
 import az.company.task_management.entity.enums.TaskStatus;
-import az.company.task_management.exception.*;
+import az.company.task_management.exception.task.*;
 import az.company.task_management.mapper.TaskMapper;
 import az.company.task_management.repository.TaskRepository;
 import az.company.task_management.specification.TaskSpecification;
@@ -22,11 +22,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
 @Slf4j
+@Transactional(readOnly = true)
 public class TaskService {
     private final TaskRepository repository;
     private final TaskMapper mapper;
@@ -71,7 +73,7 @@ public class TaskService {
         );
     }
 
-    //bu metodu @Transactional ile yazdin ne ferqi var yazmadin ne ferqi var
+    @Transactional
     public void changeAssignee(Integer id, Integer newAssigneeId) {
         TaskEntity taskEntity = getEntityById(id);
 
@@ -84,10 +86,9 @@ public class TaskService {
         UserEntity userEntity = userService.getEntityById(newAssigneeId);
         taskEntity.setAssignee(userEntity);
 
-        repository.save(taskEntity);
     }
-
-    public void chanceTaskStatus(Integer id, ChanceTaskStatusRequest request) {
+    @Transactional
+    public void changeTaskStatus(Integer id, ChanceTaskStatusRequest request) {
         TaskEntity entity = getEntityById(id);
 
         if (entity.getTaskStatus().equals(TaskStatus.DONE) || !entity.getStatus())
@@ -97,7 +98,7 @@ public class TaskService {
 
         repository.save(entity);
     }
-
+    @Transactional
     public void saveTask(TaskCreateRequest request) {
         log.debug("Task saving, title={}", request.title());
 
@@ -120,7 +121,7 @@ public class TaskService {
         TaskEntity entity = getEntityById(id);
         return mapper.toResponse(entity);
     }
-
+    @Transactional
     public void update(Integer id, TaskUpdateRequest request) {
         log.debug("Task updating, id={}", id);
         TaskEntity entity = getEntityById(id);
@@ -133,7 +134,7 @@ public class TaskService {
         repository.save(entity);
         log.info("Task updated id={}", id);
     }
-
+    @Transactional
     public void patch(Integer id, TaskPatchRequest request) {
         TaskEntity entity = getEntityById(id);
         validateModifiable(entity);
@@ -142,7 +143,7 @@ public class TaskService {
         mapper.patchEntity(entity, request);
         repository.save(entity);
     }
-
+    @Transactional
     public void deleteById(Integer id) {
         log.debug("task deleting, id={}", id);
         TaskEntity entity = getEntityById(id);

@@ -7,7 +7,7 @@ import az.company.task_management.dto.response.UserPageResponse;
 import az.company.task_management.dto.response.UserResponse;
 import az.company.task_management.dto.response.UserSummaryResponse;
 import az.company.task_management.entity.UserEntity;
-import az.company.task_management.exception.*;
+import az.company.task_management.exception.user.*;
 import az.company.task_management.mapper.UserMapper;
 import az.company.task_management.repository.UserRepository;
 import az.company.task_management.specification.UserSpecification;
@@ -16,32 +16,43 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 @Slf4j
+@Transactional(readOnly = true)
 public class UserService {
     private final UserRepository repository;
     private final UserMapper mapper;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository repository, UserMapper mapper) {
+    public UserService(UserRepository repository, UserMapper mapper, PasswordEncoder passwordEncoder) {
         this.repository = repository;
         this.mapper = mapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional
     public void saveUser(UserCreateRequest request) {
-        log.debug("User saving, username={}", request.username());
-        if (repository.existsByUsername(request.username())) {
-            log.warn("username already exists username={}", request.username());
+        String username = request.username().toLowerCase(Locale.ROOT).trim();
+        String email = request.email().toLowerCase(Locale.ROOT).trim();
+        log.debug("User saving, username={}", username);
+        if (repository.existsByUsername(username)) {
+            log.warn("username already exists username={}", username);
             throw new UserAlreadyExistsException("Username already exists");
         }
-        if (repository.existsByEmail(request.email())) {
-            log.warn("Email already exists email={}", request.email());
+        if (repository.existsByEmail(email)) {
+            log.warn("Email already exists email={}", email);
             throw new UserAlreadyExistsException("Email already exists");
         }
-        UserEntity entity = repository.save(mapper.toEntity(request));
+        UserEntity entity = mapper.toEntity(request);
+        entity.setPassword(passwordEncoder.encode(request.password()));
+        repository.save(entity);
         log.info("User created, id={}", entity.getId());
     }
 
@@ -73,6 +84,7 @@ public class UserService {
         );
     }
 
+    @Transactional
     public void updateUser(Integer id, UserUpdateRequest request) {
         log.debug("User updating, id={}", id);
         UserEntity entity = getEntityById(id);
@@ -82,20 +94,22 @@ public class UserService {
         log.info("User updated id={}", id);
     }
 
+    @Transactional
     public void changePassword(Integer id, UserChangePasswordRequest request) {
         UserEntity entity = getEntityById(id);
-        if (!request.oldPassword().equals(entity.getPassword()))
+        if (!passwordEncoder.matches(request.oldPassword(), entity.getPassword()))
             throw new InvalidChangePasswordException("old password is incorrect");
-        if (request.oldPassword().equals(request.newPassword()))
+        if (passwordEncoder.matches(request.newPassword(), entity.getPassword()))
             throw new InvalidChangePasswordException("new password must differ from old password");
-        if (!request.newPassword().equals(request.confirmPassword()))
+        if (!passwordEncoder.matches(request.newPassword(), request.confirmPassword()))
             throw new InvalidChangePasswordException("passwords do not match");
 
-        entity.setPassword(request.newPassword());
+        entity.setPassword(passwordEncoder.encode(request.newPassword()));
         repository.save(entity);
 
     }
 
+    @Transactional
     public void deleteUser(Integer id) {
         UserEntity entity = getEntityById(id);
         if (!entity.isEnabled()) {
@@ -107,6 +121,7 @@ public class UserService {
 
     }
 
+    @Transactional
     public void activateUser(Integer id) {
         UserEntity entity = getEntityById(id);
         if (entity.isEnabled()) {

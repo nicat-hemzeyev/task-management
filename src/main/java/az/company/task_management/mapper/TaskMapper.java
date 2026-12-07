@@ -31,6 +31,8 @@ public class TaskMapper {
                 entity.getId(),
                 entity.getTitle(),
                 entity.getTaskStatus(),
+                entity.getTaskPriority(),
+                entity.getTaskWeight(),
                 mapper.toSummaryResponse(entity.getCreatedBy()),
                 mapper.toSummaryResponse(entity.getAssignee())
         );

@@ -1,4 +1,4 @@
-package az.company.task_management.exception;
+package az.company.task_management.exception.user;
 
 public class InvalidChangePasswordException extends RuntimeException {
     public InvalidChangePasswordException(String message) {
